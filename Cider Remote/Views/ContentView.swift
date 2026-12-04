@@ -210,7 +210,7 @@ struct CameraPromptView: View {
     @ViewBuilder
     var text: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Cider Remote needs access to your camera to scan the device's QR code")
+            Text("Relay Connect needs access to your camera to scan the device's QR code")
                 .multilineTextAlignment(.leading)
 
             Text("Devices cannot be added without the camera and/or the QR code")

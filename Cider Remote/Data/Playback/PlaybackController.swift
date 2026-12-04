@@ -268,7 +268,7 @@ final class PlaybackController: ObservableObject {
                 self.lastError = nil
                 await self.getCurrentTrack()
                 SystemNowPlaying.shared.start()
-                ControlCenter.shared.reloadControls(ofKind: "sh.cider.CiderRemote.PlayPauseControl")
+                ControlCenter.shared.reloadControls(ofKind: "com.saantiqz.RelayConnect.PlayPauseControl")
             }
         }
 
@@ -516,7 +516,7 @@ final class PlaybackController: ObservableObject {
                 if currentTrack?.id == newTrack.id && currentTrack?.title == newTrack.title {
                     currentTrack = withArt
                 }
-                ControlCenter.shared.reloadControls(ofKind: "sh.cider.CiderRemote.PlayPauseControl")
+                ControlCenter.shared.reloadControls(ofKind: "com.saantiqz.RelayConnect.PlayPauseControl")
 
                 await fetchIsPlaying()
                 await updateQueue(newTrack: newTrack)
@@ -613,7 +613,7 @@ final class PlaybackController: ObservableObject {
         withAnimation { isPlaying.toggle() }
         do {
             _ = try await device.sendRequest(endpoint: device.useV2 ? "playback/toggle" : "playback/playpause", method: "POST")
-            ControlCenter.shared.reloadControls(ofKind: "sh.cider.CiderRemote.PlayPauseControl")
+            ControlCenter.shared.reloadControls(ofKind: "com.saantiqz.RelayConnect.PlayPauseControl")
             try? await Task.sleep(for: .milliseconds(700))
             await fetchIsPlaying()
         } catch {

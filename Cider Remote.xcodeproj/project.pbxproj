@@ -313,7 +313,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 4.1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "sh.cidercollective.Cider-Remote.NowPlaying";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.saantiqz.RelayConnect.NowPlaying";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -348,7 +348,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 4.1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "sh.cidercollective.Cider-Remote.NowPlaying";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.saantiqz.RelayConnect.NowPlaying";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -494,12 +494,12 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Cider-Remote-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Cider Remote Connect";
+				INFOPLIST_KEY_CFBundleDisplayName = "Relay Connect";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "This app accesses your Apple Music library to detect currently playing music and send it to Cider for remote playback.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need to access your camera to scan QR codes.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "We need to access your local network to access Cider clients.";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Cider Remote can add artworks to your photo library.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Relay Connect can add artworks to your photo library.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -512,7 +512,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 4.1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "sh.cidercollective.Cider-Remote";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.saantiqz.RelayConnect";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;
@@ -537,12 +537,12 @@
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Cider-Remote-Info.plist";
-				INFOPLIST_KEY_CFBundleDisplayName = "Cider Remote Connect";
+				INFOPLIST_KEY_CFBundleDisplayName = "Relay Connect";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSAppleMusicUsageDescription = "This app accesses your Apple Music library to detect currently playing music and send it to Cider for remote playback.";
 				INFOPLIST_KEY_NSCameraUsageDescription = "We need to access your camera to scan QR codes.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "We need to access your local network to access Cider clients.";
-				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Cider Remote can add artworks to your photo library.";
+				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Relay Connect can add artworks to your photo library.";
 				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -555,7 +555,7 @@
 					"@executable_path/Frameworks",
 				);
 				MARKETING_VERSION = 4.1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "sh.cidercollective.Cider-Remote";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.saantiqz.RelayConnect";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
 				SUPPORTS_MACCATALYST = NO;

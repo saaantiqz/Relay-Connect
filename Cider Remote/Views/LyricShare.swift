@@ -111,7 +111,7 @@ struct LyricShare: View {
                     .scaledToFit()
                     .frame(width: 35, height: 35)
 
-                Text("Remote")
+                Text("Relay Connect")
                     .font(.callout.bold())
                     .foregroundStyle(Color.white)
             }

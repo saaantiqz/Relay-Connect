@@ -21,8 +21,8 @@ struct ConnectionGuideView: View {
                     Text("Connection Steps:")
                         .font(.title2.bold())
                     VStack(alignment: .leading, spacing: 15) {
-                        GuideStep(number: 1, text: "Launch the Cider Remote app on your iPhone, and tap the plus icon, in the top right corner.")
-						GuideStep(number: 2, text: "On Cider on your computer, a consent dialog should have appeared. Allow Cider Remote with all the selected scopes.")
+                        GuideStep(number: 1, text: "Open Relay Connect on your iPhone, tap the computer icon, then the plus icon.")
+						GuideStep(number: 2, text: "In Cider on your computer, a consent dialog should appear. Allow Relay Connect with all the selected scopes.")
 						GuideStep(number: 3, text: "If a QR code scanner appeared, on Cider on your computer, visit 'Help > Connect a Remote app' and create a device.")
                         GuideStep(number: 4, text: "Give a name to your scanned device, make it simple to understand for clarity.")
                         GuideStep(number: 5, text: "Your iPhone should now be paired with Cider.")
@@ -35,7 +35,7 @@ struct ConnectionGuideView: View {
                     BulletedList(items: [
                         "Ensure both devices are on the same network",
                         "Check if Cider's RPC server is running (port 10767)",
-                        "Restart both Cider and Cider Remote",
+                        "Restart both Cider and Relay Connect",
                         "Check firewall settings (see below)"
                     ])
                     
@@ -50,12 +50,12 @@ struct ConnectionGuideView: View {
                     Text("For QR code scanning issues:")
                         .font(.title2.bold())
                     BulletedList(items: [
-                        "Check if Remote has access to your camera",
+                        "Check that Relay Connect has access to your camera",
                         "Ensure the QR code is clearly visible and well-lit",
                         "Try adjusting the distance between your phone and the screen"
                     ])
                     
-                    Text("For further assistance, please visit our [Discord server](https://discord.gg/applemusic) or [GitHub issues](https://github.com/ciderapp/Cider-Remote/issues) page.")
+                    Text("Still stuck? Open an issue on [Relay Connect's GitHub](https://github.com/saaantiqz/Relay-Connect/issues). Please don't ask Cider's team for help with this app.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                         .padding(.top)

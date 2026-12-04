@@ -38,7 +38,7 @@ struct TogglePlayIntent: AppIntent, SetValueIntent {
                 self.device.isPlaying = jsonDict["is_playing"] as? Int == 1
 
                 if #available(iOS 18.0, *) {
-                    ControlCenter.shared.reloadControls(ofKind: "sh.cider.CiderRemote.PlayPauseControl")
+                    ControlCenter.shared.reloadControls(ofKind: "com.saantiqz.RelayConnect.PlayPauseControl")
                 }
             }
             return .result()
@@ -73,7 +73,7 @@ struct TogglePlayButtonIntent: AppIntent {
                 (_, _) = await device.sendRequest(endpoint: "playback/playpause", method: "POST")
 
                 if #available(iOS 18.0, *) {
-                    ControlCenter.shared.reloadControls(ofKind: "sh.cider.CiderRemote.PlayPauseControl")
+                    ControlCenter.shared.reloadControls(ofKind: "com.saantiqz.RelayConnect.PlayPauseControl")
                 }
 
                 return .result()

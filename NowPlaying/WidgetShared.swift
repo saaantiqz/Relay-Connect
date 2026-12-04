@@ -4,7 +4,7 @@ import ActivityKit
 
 extension UserDefaults {
     static var main: UserDefaults {
-        UserDefaults(suiteName: "group.sh.cider.CiderRemote") ?? .standard
+        UserDefaults(suiteName: "group.com.saantiqz.RelayConnect") ?? .standard
     }
 }
 

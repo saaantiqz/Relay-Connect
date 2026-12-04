@@ -21,8 +21,8 @@ jobs:
     env:
       XCODE_PROJECT: "Cider Remote.xcodeproj"
       XCODE_SCHEME: "Cider Remote"
-      ARCHIVE_PATH: "CiderRemote.xcarchive"
-      IPA_NAME: "CiderRemote-unsigned.ipa"
+      ARCHIVE_PATH: "RelayConnect.xcarchive"
+      IPA_NAME: "RelayConnect-unsigned.ipa"
 
     steps:
       - name: Checkout
@@ -61,7 +61,7 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: CiderRemote-unsigned-IPA
+          name: RelayConnect-unsigned-IPA
           path: ${{ env.IPA_NAME }}
           if-no-files-found: error
 
@@ -82,6 +82,6 @@ jobs:
           body: |
             > [!WARNING]
             > **Vibe-coded, unofficial build.** This fork was written by AI (Claude), directed by saantiqz. No professional developer reviewed it. Read the code and use at your own risk.
-            > It is **not** made or supported by Cider Collective — please don't report its bugs to them.
+            > It is an independent project, **not** made, supported or endorsed by Cider Collective. Please don't report its bugs to them.
 
-            **Install:** download `CiderRemote-unsigned.ipa` below and sideload it with Sideloadly or AltStore (a free Apple ID works). Requires iOS 26+ and Cider running on your PC.
+            **Install:** download `RelayConnect-unsigned.ipa` below and sideload it with Sideloadly or AltStore (a free Apple ID works). Requires iOS 26+ and Cider running on your PC.

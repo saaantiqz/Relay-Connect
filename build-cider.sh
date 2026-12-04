@@ -1,12 +1,12 @@
 #!/bin/bash
-# Builds an unsigned Cider Remote IPA from this fork.
+# Builds an unsigned Relay Connect IPA.
 # Usage: bash build-cider.sh                 (build the latest code from GitHub)
 #        bash build-cider.sh changes.zip     (same, plus drop in a zip of changed files)
 set -euo pipefail
 
-REPO="${CIDER_REPO:-https://github.com/saaantiqz/Cider-Remote-Connect}"
+REPO="${RELAY_REPO:-https://github.com/saaantiqz/Relay-Connect}"
 FIX_ZIP="${1:-}"
-WORK="$HOME/Cider-Remote-build"
+WORK="$HOME/Relay-Connect-build"
 
 if [ -n "$FIX_ZIP" ] && [ ! -f "$FIX_ZIP" ]; then echo "Zip not found at $FIX_ZIP"; exit 1; fi
 
@@ -63,7 +63,7 @@ xcodebuild \
   -scheme "Cider Remote" \
   -sdk iphoneos \
   -configuration Release \
-  -archivePath CiderRemote.xcarchive \
+  -archivePath RelayConnect.xcarchive \
   CODE_SIGNING_ALLOWED=NO \
   CODE_SIGNING_REQUIRED=NO \
   SWIFT_COMPILATION_MODE=singlefile \
@@ -73,7 +73,7 @@ BUILD_PID=$!
 i=0
 # Watch the log while xcodebuild runs and update the bar
 while kill -0 "$BUILD_PID" 2>/dev/null; do
-  DONE=$(grep -E '^(SwiftCompile|CompileSwift) ' build.log | grep 'Cider-Remote-build' | grep -c '\.swift')
+  DONE=$(grep -E '^(SwiftCompile|CompileSwift) ' build.log | grep 'Relay-Connect-build' | grep -c '\.swift')
   if [ "$DONE" -eq 0 ]; then
     i=$(( (i + 1) % 4 ))
     printf '\r  Preparing / downloading packages %s  (%ds)  ' "${SPIN:$i:1}" $(( SECONDS - START ))
@@ -96,7 +96,7 @@ fi
 printf '\r  Compiling [%-40s] 100%%  done in %ds                    \n' "$(printf '%*s' 40 '' | tr ' ' '#')" $(( SECONDS - START ))
 
 # 5. Package the IPA
-APP="CiderRemote.xcarchive/Products/Applications/Cider Remote.app"
+APP="RelayConnect.xcarchive/Products/Applications/Cider Remote.app"
 rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
-zip -qr "$HOME/Desktop/CiderRemote-unsigned.ipa" Payload
-echo; echo "Done: $HOME/Desktop/CiderRemote-unsigned.ipa"
+zip -qr "$HOME/Desktop/RelayConnect-unsigned.ipa" Payload
+echo; echo "Done: $HOME/Desktop/RelayConnect-unsigned.ipa"

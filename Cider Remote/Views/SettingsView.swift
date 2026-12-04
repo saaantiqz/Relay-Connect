@@ -24,7 +24,7 @@ struct SettingsView: View {
             List {
                 Section(header: Text("Feedback")) {
                     Button {
-                        if let url = URL(string: "https://github.com/ciderapp/Cider-Remote/issues/new") {
+                        if let url = URL(string: "https://github.com/saaantiqz/Relay-Connect/issues/new") {
                             openURL(url)
                         }
                     } label: {
@@ -32,11 +32,9 @@ struct SettingsView: View {
                     }
 
                     Button {
-                        if let url = URL(string: "https://apps.apple.com/app/id6670149407?action=write-review") {
-                            openURL(url)
-                        }
+                        openURL(AppInfo.thisRepo)
                     } label: {
-                        Label("Review Cider Remote", systemImage: "star.fill")
+                        Label("Source Code on GitHub", systemImage: "chevron.left.forwardslash.chevron.right")
                     }
                 }
 
@@ -124,12 +122,6 @@ struct SettingsView: View {
                         }
                     }
                     .padding(.vertical, 4)
-
-                    NavigationLink {
-                        ChangelogsView()
-                    } label: {
-                        Text("Changelogs")
-                    }
                 }
 
                 Section {
@@ -184,12 +176,12 @@ struct SettingsView: View {
                     NavigationLink {
                         ContributorsView()
                     } label: {
-                        Text("Cider Collective contributors")
+                        Text("Original app contributors")
                     }
                 } header: {
                     Text("Credits")
                 } footer: {
-                    Text("© Cider Collective 2024-2026. Licensed under CC BY-NC-SA 4.0. Cider and Apple Music are trademarks of their respective owners.")
+                    Text("Based on Cider Remote, © Cider Collective 2024-2026, licensed under CC BY-NC-SA 4.0. Relay Connect is an independent project and is not affiliated with or endorsed by Cider Collective. Apple Music is a trademark of Apple Inc.")
                 }
 
                 Section {

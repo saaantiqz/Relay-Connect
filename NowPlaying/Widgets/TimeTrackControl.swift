@@ -6,7 +6,7 @@ import AppIntents
 
 @available(iOS 18.0, *)
 struct TimeTrackControl: ControlWidget {
-    static let kind: String = "sh.cider.CiderRemote.TimeTrackControl"
+    static let kind: String = "com.saantiqz.RelayConnect.TimeTrackControl"
 
     var body: some ControlWidgetConfiguration {
         AppIntentControlConfiguration(kind: Self.kind, intent: Self.TimeTrackConfiguration.self) { config in

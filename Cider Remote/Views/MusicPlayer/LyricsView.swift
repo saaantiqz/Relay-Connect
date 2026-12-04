@@ -35,7 +35,7 @@ struct LyricsView: View {
 			case .studio:
 				return "User Submitted"
             case .cache:
-                return "Remote (Cache)"
+                return "Relay Connect (Cache)"
         }
     }
 

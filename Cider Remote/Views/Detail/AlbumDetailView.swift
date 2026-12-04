@@ -70,9 +70,8 @@ struct AlbumDetailView: View {
             ForEach(discs, id: \.self) { disc in
                 if discs.count > 1 {
                     HStack(spacing: 8) {
-                        Image(.compactDisc)
-                            .resizable()
-                            .frame(width: 18, height: 18)
+                        Image(systemName: "opticaldisc")
+                            .font(.headline)
                         Text("Disc \(disc)")
                             .font(.headline)
                     }

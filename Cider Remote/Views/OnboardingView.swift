@@ -60,7 +60,7 @@ struct OnboardingView: View {
 	var features: some View {
 		ScrollView(.vertical, showsIndicators: false) {
 			VStack(spacing: 20) {
-				Text("Welcome to Cider Remote")
+				Text("Welcome to Relay Connect")
 					.font(.title2.bold())
 					.scrollTransition { content, phase in
 						content
@@ -142,13 +142,13 @@ struct OnboardingView: View {
 				case .libraryBrowser:
 					return .init("Your whole library", description: "Browse and search Apple Music and your library, and play anything on your PC", systemImage: "music.note.house")
 				case .horizontalLayout:
-					return .init("Horizontal Layout", description: "Landscape or portrait, Remote will always have the perfect layout", systemImage: "iphone.landscape")
+					return .init("Horizontal Layout", description: "Landscape or portrait, Relay Connect always has the right layout", systemImage: "iphone.landscape")
 				case .lyrics:
 					return .init("Sing along!", description: "Sing your favorite songs' lyrics at all times, and share them online!", systemImage: "music.microphone")
 				case .studio:
-					return .init("Sing together!", description: "Remote supports user submitted lyrics through Taproom!", systemImage: "person.3.fill")
+					return .init("Sing together!", description: "Relay Connect supports user-submitted lyrics through Taproom!", systemImage: "person.3.fill")
 				case .controlCenter:
-					return .init("Control Center actions", description: "Not in Remote? Control Cider through the Control Center", systemImage: "switch.2")
+					return .init("Control Center actions", description: "Not in the app? Control your PC from Control Center", systemImage: "switch.2")
 			}
 		}
 	}

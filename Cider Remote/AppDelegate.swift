@@ -33,7 +33,7 @@ public class AppDelegate: UIResponder, UIApplicationDelegate, ObservableObject {
 //        #if DEBUG
 //        BGTaskScheduler.shared.cancelAllTaskRequests()
 //        #endif
-//        // manually start BGTask with "e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWithIdentifier:@"sh.cidercollective.Cider-Remote.BGTasks.refreshLiveActivity"]" in lldb
+//        // manually start BGTask with "e -l objc -- (void)[[BGTaskScheduler sharedScheduler] _simulateLaunchForTaskWithIdentifier:@"com.saantiqz.RelayConnect.BGTasks.refreshLiveActivity"]" in lldb
 //        BGTaskScheduler.shared.getPendingTaskRequests { tasks in
 //            print("\(tasks.count) PENDING task(s)")
 //            if tasks.isEmpty {
@@ -91,7 +91,7 @@ public class AppDelegate: UIResponder, UIApplicationDelegate, ObservableObject {
 //        case refreshLiveActivity = "refreshLiveActivity"
 //
 //        var fullString: String {
-//            return "sh.cidercollective.Cider-Remote.BGTasks.\(self.rawValue)"
+//            return "com.saantiqz.RelayConnect.BGTasks.\(self.rawValue)"
 //        }
 //    }
 }

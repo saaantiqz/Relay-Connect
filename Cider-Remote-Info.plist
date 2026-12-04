@@ -4,7 +4,7 @@
 <dict>
 	<key>BGTaskSchedulerPermittedIdentifiers</key>
 	<array>
-		<string>sh.cidercollective.Cider-Remote.BGTasks.refreshLiveActivity</string>
+		<string>com.saantiqz.RelayConnect.BGTasks.refreshLiveActivity</string>
 	</array>
 	<key>UIBackgroundModes</key>
 	<array>

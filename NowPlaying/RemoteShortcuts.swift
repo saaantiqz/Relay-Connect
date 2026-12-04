@@ -13,7 +13,7 @@ struct RemoteShortcuts: AppShortcutsProvider {
                     "Play on \(.applicationName)",
                     "Stop \(.applicationName)"
                 ],
-                shortTitle: "Play/Pause Remote",
+                shortTitle: "Play/Pause",
                 systemImageName: "playpause.fill"
             )
         ]

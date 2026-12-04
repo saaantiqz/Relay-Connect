@@ -97,7 +97,7 @@ struct AddDeviceView: View {
             if AVCaptureDevice.authorizationStatus(for: .video) == .authorized {
                 QRScannerView(scannedCode: $scannedCode)
             } else {
-                Text("Cider Remote cannot access the camera")
+                Text("Relay Connect cannot access the camera")
                     .font(.title2.bold())
                     .padding(.horizontal)
             }

@@ -52,7 +52,7 @@ class LiveActivityManager {
             .update(
                 .init(state: content, staleDate: nil),
                 alertConfiguration: alertLiveActivity ? .init(
-                    title: "Cider Remote",
+                    title: "Relay Connect",
                     body: "Now Playing: \(content.trackInfo.title) by \(content.trackInfo.artist)",
                     sound: .default
                 ) : nil
@@ -71,7 +71,7 @@ class LiveActivityManager {
         await activity
             .update(.init(state: state, staleDate: nil),
                 alertConfiguration: alertLiveActivity ? .init(
-                    title: "Cider Remote",
+                    title: "Relay Connect",
                     body: "Now Playing: \(track.title) by \(track.artist)",
                     sound: .default
                 ) : nil

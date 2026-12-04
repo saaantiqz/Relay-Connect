@@ -6,7 +6,7 @@ import AppIntents
 
 @available(iOS 18.0, *)
 struct PlayPauseControl: ControlWidget {
-    static let kind: String = "sh.cider.CiderRemote.PlayPauseControl"
+    static let kind: String = "com.saantiqz.RelayConnect.PlayPauseControl"
 
     var body: some ControlWidgetConfiguration {
         AppIntentControlConfiguration(kind: Self.kind, provider: Self.Provider()) { device in

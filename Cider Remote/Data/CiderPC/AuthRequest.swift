@@ -134,7 +134,7 @@ fileprivate struct CompleteResponse: Decodable {
 
 extension AuthRequest {
 	static var remoteRequest: AuthRequest {
-		return .init(name: "Cider Remote", image: .remoteImage, scopes: [.playback, .queue, .audio, .library])
+		return .init(name: "Relay Connect", image: .remoteImage, scopes: [.playback, .queue, .audio, .library])
 	}
 }
 
@@ -159,6 +159,6 @@ extension AuthRequest.Result {
 
 extension URL {
 	static var remoteImage: URL? {
-		return URL(string: "https://files.lumaa.fr/p/1024x1024.png") // temp path until cider.sh includes it :pray:
+		return URL(string: "https://raw.githubusercontent.com/saaantiqz/Relay-Connect/v4/README_data/Icon.png")
 	}
 }
