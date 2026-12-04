@@ -19,7 +19,7 @@ struct PlaylistDetailView: View {
                     meta: tracks.isEmpty ? "" : "\(tracks.count) songs",
                     showsArtistLink: true,
                     onPlay: { MediaActions.play(shown) },
-                    onShuffle: { MediaActions.shuffle(shown) }
+                    onShuffle: { MediaActions.shuffle(shown, tracks: tracks) }
                 )
 
                 switch phase {

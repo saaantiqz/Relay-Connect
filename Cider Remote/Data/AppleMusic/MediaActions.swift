@@ -26,36 +26,46 @@ enum MediaActions {
         }
     }
 
-    /// Start an album / playlist in shuffle mode on a random song.
-    /// Cider resets the order when a new list starts, so shuffle is switched on
-    /// *after* the list has loaded, then we skip off track 1.
-    static func shuffle(_ item: MediaItem) {
+    /// Shuffle an album / playlist: the phone picks a random order, starts on a
+    /// random song right away (never on track 1 first), and queues the rest in that order.
+    static func shuffle(_ item: MediaItem, tracks known: [MediaItem]? = nil) {
         Task {
-            guard let href = await resolveHref(for: item) else {
-                toast.error("Can't play this item")
-                return
+            var tracks = known ?? []
+            if tracks.isEmpty, let api = await AppleMusicAPI.current() {
+                switch item.kind {
+                    case .album: tracks = (try? await api.album(item).tracks) ?? []
+                    case .playlist: tracks = (try? await api.playlist(item).tracks) ?? []
+                    default: break
+                }
             }
-            guard await playback.play(href: href) else {
-                toast.error("Couldn't reach your PC")
-                return
-            }
-            toast.show("Shuffling \(item.title)", symbol: "shuffle")
 
-            // Wait for the PC to start the list.
-            let before = playback.currentTrack?.title
-            for _ in 0..<12 where playback.currentTrack?.title == before {
-                try? await Task.sleep(for: .milliseconds(250))
-            }
-            try? await Task.sleep(for: .milliseconds(400))
-
-            guard await playback.setShuffle(true) else {
-                toast.error("Couldn't turn on shuffle")
+            let order = tracks.filter(\.isPlayable).shuffled()
+            guard !order.isEmpty else {
+                toast.error("Nothing to shuffle")
                 return
             }
-            try? await Task.sleep(for: .milliseconds(500))
-            await playback.next()
-            await playback.fetchQueueItems()
+
+            if await playSequence(order, queueLimit: 100) {
+                toast.show("Shuffling \(item.title)", symbol: "shuffle")
+            }
         }
+    }
+
+    /// Plays the first song now and queues the following ones after it, in order.
+    @discardableResult
+    private static func playSequence(_ list: [MediaItem], queueLimit: Int) async -> Bool {
+        guard let first = list.first, let href = await resolveHref(for: first), await playback.play(href: href) else {
+            toast.error("Couldn't reach \(playback.device?.friendlyName ?? "your PC")")
+            return false
+        }
+
+        // Give Cider a moment to replace its queue before adding to it.
+        try? await Task.sleep(for: .milliseconds(800))
+        for track in list.dropFirst().prefix(queueLimit) {
+            await playback.enqueue(id: track.playID ?? track.id, type: queueType(track), next: false)
+        }
+        await playback.fetchQueueItems()
+        return true
     }
 
     /// Play a track inside a list (album / playlist) and keep the rest of the list queued after it.
@@ -63,22 +73,13 @@ enum MediaActions {
         guard tracks.indices.contains(index) else { return }
 
         Task {
+            // From the top: play the album / playlist itself so Cider keeps its context.
             if index == 0, let container, let href = await resolveHref(for: container) {
                 if !(await playback.play(href: href)) { toast.error("Couldn't reach your PC") }
                 return
             }
-
-            guard let href = await resolveHref(for: tracks[index]), await playback.play(href: href) else {
-                toast.error("Couldn't play \(tracks[index].title)")
-                return
-            }
-
-            // Queue up to 50 following tracks so the album/playlist keeps going.
-            let following = tracks[(index + 1)...].prefix(50).filter(\.isPlayable)
-            try? await Task.sleep(for: .milliseconds(800))
-            for track in following {
-                await playback.enqueue(id: track.playID ?? track.id, type: queueType(track), next: false)
-            }
+            let rest = tracks[index...].filter(\.isPlayable)
+            await playSequence(Array(rest), queueLimit: 50)
         }
     }
 

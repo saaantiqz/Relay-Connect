@@ -24,7 +24,7 @@ struct AlbumDetailView: View {
                     video: video,
                     meta: meta,
                     onPlay: { MediaActions.play(shown) },
-                    onShuffle: { MediaActions.shuffle(shown) }
+                    onShuffle: { MediaActions.shuffle(shown, tracks: tracks) }
                 )
 
                 switch phase {
