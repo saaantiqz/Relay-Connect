@@ -22,22 +22,26 @@ Browse your Apple Music library and search the catalog on your iPhone or iPad, t
 - **Home**: Recently Played, Recently Played Songs, your mixes & recommendations, Heavy Rotation, Recently Added, Browse (charts) and Radio
 - **Library**: Playlists, Albums, Artists, Songs, Recently Added, with infinite scroll, sorting (title / artist / date added) and search inside each section
 - **Search**: Apple Music catalog *or* your library, Top / Songs / Albums / Artists / Playlists, suggestions, recent searches
-- **Album, playlist & artist pages**: artwork-coloured backgrounds, animated covers, Lossless / Hi-Res / Atmos badges, disc grouping
+- **Album, playlist & artist pages**: artwork-coloured backgrounds, animated covers, Lossless / Hi-Res / Atmos badges, disc grouping, and Shuffle that starts on a random song
 - **Long-press menus everywhere**: Play, Shuffle, Play Next, Play Later, Add/Remove Library, Add to Playlist, Love, Suggest Less, Go to Album/Artist, Share
 - **Mini player** on every screen (tap for the full player; swipe to skip)
 - **Full player**: Liquid Glass, lyrics (tap a line to seek), queue (reorder / remove), shuffle, repeat, autoplay, PC volume
-- **iPhone volume buttons control the PC's volume** while the app is open (toggle in Settings)
+- **iPhone volume buttons control the PC's volume**, even with the phone locked when Now Playing is on (toggle in Settings)
 - **Multiple PCs**: switch between paired Cider PCs, with auto-reconnect and a clear "Reconnecting to PC…" state
 - **iPad**: Cider-style sidebar with your playlists
 - **Now Playing in iOS**: the PC's song shows in Control Center, on the lock screen and in the Dynamic Island, with play/pause, skip and seeking (plays silent audio on the phone to do this; can be turned off in Settings). This replaces the original app's Live Activity.
 - Control Center controls and Shortcuts from the original app still work
 
+**Current version: 4.1.1** — the app's Settings screen shows the version and these credits.
+
 ## Install
 
-1. Open [**Releases**](../../releases) and download `CiderRemote-unsigned.ipa`.
+1. Open [**Releases**](../../releases) and download the `.ipa` from the latest release.
 2. Sideload it with [Sideloadly](https://sideloadly.io/) or [AltStore](https://altstore.io/). A free Apple ID works (the app then needs re-signing every 7 days).
 3. On your PC, make sure Cider is running with remote control enabled in its settings.
 4. Open the app, tap the computer icon, and pair your PC by scanning Cider's QR code.
+
+**Updating:** install the new IPA over the old app with the same Apple ID and don't change the bundle ID. Your paired PCs and settings are kept.
 
 **Requirements:** iOS / iPadOS 26 or later, Cider 2 / 3 on Windows, macOS or Linux, and both devices on the same network (or a Cider tunnel).
 
@@ -68,12 +72,13 @@ Apple Music data is always read with optional casts (no `as!`, `try!` or force-u
 ## Known limitations
 
 - **Library edits** (Add/Remove from Library, Love, Add to Playlist) for items that aren't currently playing depend on your Cider version forwarding write requests to Apple Music. If it doesn't, you'll see a "Cider couldn't do that" message. Liking or adding the *currently playing* song always works.
-- Tapping a song in the middle of an album plays it and queues up to 50 following tracks, because Cider has no "start the album at track N" command.
-- Volume buttons only control the PC while the app is open in the foreground (an iOS restriction for sideloaded apps).
+- Tapping a song in the middle of an album plays it and queues up to 50 following tracks, because Cider has no "start the album at track N" command. Shuffle works the same way: it queues up to 100 songs in a random order.
+- **Now Playing** (Control Center / lock screen / Dynamic Island) works by playing silent audio on the phone while the PC plays, so other audio apps on the phone pause. Turn it off in Settings if you don't want that.
+- With Now Playing turned off, the volume buttons only control the PC while the app is open on screen.
 
 ## Credits & license
 
-- Original app: **[Cider Remote](https://github.com/ciderapp/Cider-Remote)** by [Cider Collective](https://cider.sh/) (Lumaa, cryptofyre and contributors).
+- Original app: **[Cider Remote](https://github.com/ciderapp/Cider-Remote)** by [Cider Collective](https://cider.sh/) (Lumaa and contributors).
 - This fork is based on [DudeBeast01/Cider-Remote-4-test](https://github.com/DudeBeast01/Cider-Remote-4-test).
 - Fork changes: written by Claude (AI), directed by saantiqz.
 
