@@ -12,6 +12,8 @@
 
 > [!IMPORTANT]
 > Relay Connect is an **independent, unofficial** project. It is **not** made, supported or endorsed by Cider Collective. Please don't contact them about it; open an issue here instead.
+>
+> It's a **temporary community workaround**: this project will be retired once an official alternative is available.
 
 [![Build IPA](../../actions/workflows/build-ipa.yml/badge.svg)](../../actions/workflows/build-ipa.yml)
 
