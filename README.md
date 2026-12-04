@@ -1,124 +1,81 @@
 <p align="center">
-    <a href="https://cider.sh/remote">
-        <img src="./README_data/AppBanner.png" alt="Cider Remote Banner">
-    </a>
-    <a href="https://apps.apple.com/app/id6670149407">
-        <img src="https://apps.lumaa.fr/assets/images/en_app_store_black_badge.svg" alt="Cider Remote on the App Store" width=200 />
-    </a>
+    <img src="./README_data/AppBanner.png" alt="Cider Remote Banner">
 </p>
 
-# About Remote
+# Cider Remote Connect (unofficial fork)
 
-[Cider Remote](https://cider.sh/remote) is a native iOS app, built with [SwiftUI](https://developer.apple.com/swiftui/) and [Socket.io](https://socket.io/), that gives remote controls to [Cider](https://cider.sh/).
+> [!WARNING]
+> ## ✨ This fork is vibe coded
+> Every change in this fork was **written by AI (Claude by Anthropic)**, directed by **saantiqz**, who is not a developer.
+> **No professional developer reviewed it.** It works on our devices, but expect bugs, rough edges and code you might write differently.
+> **Read the code before you trust it**, and don't run it anywhere you can't afford a crash.
+>
+> This is **not** an official Cider app and is **not** made or supported by [Cider Collective](https://cider.sh/).
+> Please don't report bugs from this fork to them — open an issue here instead.
 
-[Cider Remote](https://cider.sh/remote) is the official [Cider](https://cider.sh/) remote control app on iPhone and iPad using iOS 17 or later, with these features:
+[![Build IPA](../../actions/workflows/build-ipa.yml/badge.svg)](../../actions/workflows/build-ipa.yml)
 
-> [!NOTE]
-> Remote 4.0.0 should work with previous version of Cider 
+Browse your Apple Music library and search the catalog on your iPhone or iPad, tap anything, and it plays **in Cider on your PC**. Nothing plays on the phone itself, and there's **no MusicKit and no paid Apple Developer account** needed. Every Apple Music request goes through Cider, using the account signed in on your PC.
 
-- Seamless communications between [Remote](https://cider.sh/remote) and [Cider](https://cider.sh/)
-- Live Activity with the playing track and quick actions ([ActivityKit](https://developer.apple.com/documentation/ActivityKit), iOS 16.1+)
-- Horizontal Layout (Landscape)
-- Queue Management
-- [Taproom](https://taproom.cider.sh/)'s Lyrics Studio ([LyricsStudioKit](https://github.com/The-Amber-Team/LyricsStudioKit), iOS 16+)
-- Apple Music & MusixMatch Lyrics (+ Immersive Lyrics in Horizontal Layout)
-- Siri Shortcuts actions ([App Intents](https://developer.apple.com/documentation/appintents), iOS 16+)
-- Control Center actions ([WidgetKit](https://developer.apple.com/documentation/widgetkit/creating-controls-to-perform-actions-across-the-system#Add-a-control-toggle-to-your-app), iOS 18+)
-- Liquid Glass design (iOS 26+)
+## Features
 
-# Feedback
+- **Home**: Recently Played, Recently Played Songs, your mixes & recommendations, Heavy Rotation, Recently Added, Browse (charts) and Radio
+- **Library**: Playlists, Albums, Artists, Songs, Recently Added, with infinite scroll, sorting (title / artist / date added) and search inside each section
+- **Search**: Apple Music catalog *or* your library, Top / Songs / Albums / Artists / Playlists, suggestions, recent searches
+- **Album, playlist & artist pages**: artwork-coloured backgrounds, animated covers, Lossless / Hi-Res / Atmos badges, disc grouping
+- **Long-press menus everywhere**: Play, Shuffle, Play Next, Play Later, Add/Remove Library, Add to Playlist, Love, Suggest Less, Go to Album/Artist, Share
+- **Mini player** on every screen (tap for the full player; swipe to skip)
+- **Full player**: Liquid Glass, lyrics (tap a line to seek), queue (reorder / remove), shuffle, repeat, autoplay, PC volume
+- **iPhone volume buttons control the PC's volume** while the app is open (toggle in Settings)
+- **Multiple PCs**: switch between paired Cider PCs, with auto-reconnect and a clear "Reconnecting to PC…" state
+- **iPad**: Cider-style sidebar with your playlists
+- Live Activity, Control Center controls and Shortcuts from the original app still work
 
-To make a feedback about Cider Remote, you can do the following:
+## Install
 
-- You can [write a review](https://apps.apple.com/app/id6670149407?action=write-review) on the App Store.
-- You can send a feedback on TestFlight with an attached screenshot or not. It is recommended to also share your email address with your TestFlight feedback, but not required.
-- Send a message in [#cider-chat](https://discord.com/channels/843954443845238864/1254248941780729898) on the [Cider Discord](https://discord.gg/applemusic) server
-- You can [create an issue](https://github.com/ciderapp/Cider-Remote/issues/new) on GitHub.
-- If the beta app crashes, TestFlight will recommend you to send a feedback with the crash info.
+1. Open [**Releases**](../../releases) and download `CiderRemote-unsigned.ipa`.
+2. Sideload it with [Sideloadly](https://sideloadly.io/) or [AltStore](https://altstore.io/). A free Apple ID works (the app then needs re-signing every 7 days).
+3. On your PC, make sure Cider is running with remote control enabled in its settings.
+4. Open the app, tap the computer icon, and pair your PC by scanning Cider's QR code.
 
-# Connection Guide
+**Requirements:** iOS / iPadOS 26 or later, Cider 2 / 3 on Windows, macOS or Linux, and both devices on the same network (or a Cider tunnel).
 
-This guide may help you through the connection of Cider Remote to Cider\
-_This guide works for iPhones and iPads in iOS 17 or later_
+## Build it yourself
 
-### Prerequisites
+**On GitHub (no Mac needed):** every push runs the [Build IPA](../../actions/workflows/build-ipa.yml) workflow on a macOS runner. Open the latest run and download the `CiderRemote-unsigned-IPA` artifact. Pushing a tag like `v4.1.0` publishes a release automatically.
 
-- Ensure that Cider is installed with version v2.5.0 or later and is running on your computer (Windows, macOS, or Linux).
-- For LAN mode, your iPhone should be connected to the same local network as Cider.
-- For WAN mode, you can control Cider from anywhere, as long as both devices have internet access.
-- Cider's RPC server should be enabled.
+**On a Mac with Xcode 26+:**
 
-### Setting Up Cider Remote
+```bash
+bash build-cider.sh
+```
 
-#### LAN Mode (Local Area Network)
+This clones the repo, builds an unsigned archive and writes `CiderRemote-fixed.ipa` to your Desktop, with a progress bar.
 
-1. **Configure Cider to Pair with Your iPhone:**
+## How it's put together
 
-   - On your computer, open Cider.
-   - Navigate to **Settings > Help > Connect a Remote app**.
-   - Click on the **Pair** button at the top of the alert.
-   - Choose a name, your connection method, and optionally, a host address.
-   - Click on **Create QR Code**.
+| Folder | What's there |
+| --- | --- |
+| `Data/Playback/` | `PlaybackController`: one shared Socket.IO connection to the active PC, now-playing state, commands, reconnects, Live Activity. `PhoneVolume`: volume-button bridge. |
+| `Data/AppleMusic/` | `MediaItem` (safe model for any Apple Music resource), `AppleMusicAPI` (all requests via Cider's `amapi/run-v3`), `MediaActions` (play / queue / library actions + toasts) |
+| `Views/Shell/` | Tab bar (iPhone), sidebar (iPad), mini player, routing, device picker |
+| `Views/Home`, `Library`, `Search`, `Detail` | The screens |
+| `Components/` | Shared UI: artwork, cards, song rows, shelves, context menus, backgrounds, haptics |
 
-2. **Connect Your iPhone to Cider (LAN Mode):**
-   - Launch the Cider Remote app on your iPhone.
-   - Tap on the "Add a New Cider Device" button. This will open a QR code scanner.
-   - Scan the QR Code on Cider, then choose your device's name.
+Apple Music data is always read with optional casts (no `as!`, `try!` or force-unwraps), because responses often miss fields.
 
-#### WAN Mode (Wide Area Network)
+## Known limitations
 
-If you need to control Cider from a different network or while away from home, you can switch to WAN mode.
+- **Library edits** (Add/Remove from Library, Love, Add to Playlist) for items that aren't currently playing depend on your Cider version forwarding write requests to Apple Music. If it doesn't, you'll see a "Cider couldn't do that" message. Liking or adding the *currently playing* song always works.
+- Tapping a song in the middle of an album plays it and queues up to 50 following tracks, because Cider has no "start the album at track N" command.
+- Volume buttons only control the PC while the app is open in the foreground (an iOS restriction for sideloaded apps).
 
-1. **Switch to WAN Mode:**
-   - Follow steps 1 and 2 from LAN mode to add a new Cider device.
-   - When prompted to select the connection method, choose **WAN** instead of **LAN**.
-   - Continue pairing your iPhone with Cider by scanning the QR code as before.
-   - Once paired, Cider Remote will allow you to control playback from anywhere with internet access (thanks to [localtunnel](https://theboroer.github.io/localtunnel-www/)), not just on the same local network.
+## Credits & license
 
-## Important Notes
+- Original app: **[Cider Remote](https://github.com/ciderapp/Cider-Remote)** by [Cider Collective](https://cider.sh/) (Lumaa, cryptofyre and contributors).
+- This fork is based on [DudeBeast01/Cider-Remote-4-test](https://github.com/DudeBeast01/Cider-Remote-4-test).
+- Fork changes: written by Claude (AI), directed by saantiqz.
 
-- **LAN Mode:** Cider Remote works over a local network, using the RPC server on port **10767**. Ensure that both your iPhone and Cider are on the same network.
-- **WAN Mode:** Cider Remote in WAN mode allows for control from anywhere with internet access. Be sure that both devices have a stable internet connection.
-- **Firewall Settings:** If Cider Remote cannot connect to Cider, you may need to allow Cider or port **10767** through your computer’s firewall.
-- **Connectivity:** Both the Cider RPC server and WebSocket need to be enabled in settings for Cider Remote to function correctly.
+Licensed under **[CC BY-NC-SA 4.0](LICENSE)**, the same as the original. You may share and adapt this work for **non-commercial** purposes, with credit, under the same license. This fork modifies the original app: see the commit history for every change.
 
-## Troubleshooting
-
-### Common Issues & Solutions
-
-- **Cider Remote Cannot Find Cider (LAN):**
-
-  - Ensure that both your iPhone and Cider client are connected to the same local network.
-  - Check if the RPC server is running on Cider (port 10767).
-  - Restart both your iPhone and the Cider client to refresh the connection.
-  - **Solution:** If the LAN connection fails, try using **WAN mode** to control Cider over the internet.
-
-- **Firewall Issues:**
-
-  - If you're using a firewall, make sure that Cider or port **10767** is allowed through.
-  - On Windows, go to **Control Panel > System and Security > Windows Defender Firewall > Allow an app or feature through Windows Defender Firewall**. Ensure that Cider is listed and allowed.
-  - On macOS, go to **System Preferences > Network > Firewall > Options**, and add Cider to the list of allowed apps.
-  - On Linux, use your distribution's firewall management tool to allow the necessary port.
-
-- **QR Code Scanning Issues:**
-  - Ensure that the QR code is clearly visible and well-lit when scanning with your iPhone.
-  - If the scan fails, try moving your phone closer or further away from the screen.
-
-By following these steps, you should be able to set up and use Cider Remote without any issues, whether on LAN or WAN.
-
-# Beta of Cider Remote
-
-> [!IMPORTANT]
-> Cider Remote's beta allows users to test new features before they release on the App Store, which might use capabilities that will be available in iOS Beta versions, be careful though, bugs may occur more often in beta than in the [App Store](https://apps.apple.com/app/id6670149407) version. Make sure to report bugs and issues through [a feedback](#feedback).
-
-Join the [TestFlight beta](https://testflight.apple.com/join/qTeV2T2w) here.
-
-# License & Copyright
-
-This project is licensed under the Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0) license. See the [LICENSE](./LICENSE) file for details.
-
-© Cider Collective 2024-2026
-
-# Android
-
-Cider Remote is also available on Android: [`ciderapp/Cider-Remote-RN`](https://github.com/ciderapp/Cider-Remote-RN). There should also be a separate Cider client on Android coming soon.
+*Cider and Apple Music are trademarks of their respective owners. This project is not affiliated with Cider Collective or Apple.*

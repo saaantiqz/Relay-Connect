@@ -19,18 +19,18 @@ struct LibraryAlbum: Identifiable, Hashable {
     }
 
     init(data: [String: Any]) {
-        let attributes: [String: Any] = data["attributes"] as! [String: Any]
+        let attributes: [String: Any] = data["attributes"] as? [String: Any] ?? [:]
 
-        self.id = data["id"] as! String
-        self.title = attributes["name"] as! String
-        self.artist = attributes["artistName"] as! String
+        self.id = data["id"] as? String ?? UUID().uuidString
+        self.title = attributes["name"] as? String ?? "Unknown Album"
+        // Uploaded/local albums can be missing artistName -- this used to crash the library
+        self.artist = attributes["artistName"] as? String ?? "Unknown Artist"
 
-        if let artwork: [String: Any] = attributes["artwork"] as? [String: Any] {
-            if let w = artwork["width"] as? Int {
-                self.artwork = (artwork["url"] as! String).replacing(/\{(w|h)\}/, with: "\(w)")
-            } else {
-                self.artwork = (artwork["url"] as! String).replacing(/\{(w|h)\}/, with: "\(700)")
-            }
+        // Some items have no artwork (or artwork without a URL), so don't force-unwrap
+        if let artwork: [String: Any] = attributes["artwork"] as? [String: Any],
+           let url = artwork["url"] as? String {
+            let w = artwork["width"] as? Int ?? 700
+            self.artwork = url.replacing(/\{(w|h)\}/, with: "\(w)")
         } else {
             self.artwork = "[NONE]"
         }

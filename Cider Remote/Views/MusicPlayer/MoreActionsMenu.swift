@@ -44,10 +44,24 @@ struct MoreActionsMenu: View {
 
 			Divider()
 
+			Button {
+				MediaActions.goToNowPlaying(album: true)
+			} label: {
+				Label("Go to Album", systemImage: "square.stack")
+			}
+
+			Button {
+				MediaActions.goToNowPlaying(album: false)
+			} label: {
+				Label("Go to Artist", systemImage: "music.microphone")
+			}
+
+			Divider()
+
 			Button(role: .destructive) {
 				self.dismissView()
 			} label: {
-				Text("Close device")
+				Text("Close Player")
 					.foregroundStyle(Color.red)
 			}
         } label: {

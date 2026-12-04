@@ -51,7 +51,7 @@ struct Track: Codable, Identifiable, Equatable {
 
     func getArtwork() async -> UIImage? {
         do {
-            let url: URL = URL(string: self.artwork)!
+            guard let url = URL(string: self.artwork) else { return nil }
             let (data, _) = try await URLSession.shared.data(from: url)
             if let image = UIImage(data: data) {
                 return image
@@ -67,7 +67,7 @@ struct Track: Codable, Identifiable, Equatable {
     }
 
     mutating func setArtworkData() async {
-        if let (data, _) = try? await URLSession.shared.data(from: URL(string: self.artwork)!) {
+        if let url = URL(string: self.artwork), let (data, _) = try? await URLSession.shared.data(from: url) {
             self.artworkData = data
         }
     }

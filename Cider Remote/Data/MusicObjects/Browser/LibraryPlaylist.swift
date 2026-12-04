@@ -20,15 +20,14 @@ struct LibraryPlaylist: Identifiable, Hashable {
         let attributes: [String: Any]? = data["attributes"] as? [String: Any]
         let playParams: [String: Any]? = attributes?["playParams"] as? [String: Any]
 
-        self.id = playParams?["id"] as? String ?? data["id"] as! String // use all IDs known to fucking AM
+        self.id = playParams?["id"] as? String ?? data["id"] as? String ?? UUID().uuidString // use all IDs known to fucking AM
         self.name = attributes?["name"] as? String ?? "Unknown Playlist"
 
-        if let artwork: [String: Any] = attributes?["artwork"] as? [String: Any] {
-            if let w = artwork["width"] as? Int {
-                self.artwork = (artwork["url"] as! String).replacing(/\{(w|h)\}/, with: "\(w)")
-            } else {
-                self.artwork = (artwork["url"] as! String).replacing(/\{(w|h)\}/, with: "\(700)")
-            }
+        // Some items have no artwork (or artwork without a URL), so don't force-unwrap
+        if let artwork: [String: Any] = attributes?["artwork"] as? [String: Any],
+           let url = artwork["url"] as? String {
+            let w = artwork["width"] as? Int ?? 700
+            self.artwork = url.replacing(/\{(w|h)\}/, with: "\(w)")
         } else {
             self.artwork = ""
         }

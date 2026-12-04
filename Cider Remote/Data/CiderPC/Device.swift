@@ -203,9 +203,9 @@ extension Device {
         do {
             let json = try JSONSerialization.jsonObject(with: data, options: [])
 			if self.useV2 {
-				let jsonData = (json as! [String: Any])["data"]!
-				print(jsonData)
-				return jsonData
+				// v2 wraps results in { "data": ... }; some endpoints return no data at all.
+				guard let dict = json as? [String: Any] else { return json }
+				return dict["data"] ?? dict
 			} else {
 //                print("Received data: \(json)")
 				return json

@@ -1,100 +1,87 @@
-name: Build iOS App
+name: Build IPA
+
+# Builds an unsigned IPA on every push / pull request so anyone can check the code compiles.
+# Pushing a tag like v4.1.0 also publishes a GitHub Release with the IPA attached.
 
 on:
   push:
-    branches: [v4, main]
+    branches: [main, v4]
+    tags: ["v*"]
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
-    name: Build Unsigned iOS IPA
-    runs-on: macos-latest
+    name: Build unsigned IPA
+    # Xcode 26 / iOS 26 SDK is required (Liquid Glass APIs).
+    runs-on: macos-26
     env:
       XCODE_PROJECT: "Cider Remote.xcodeproj"
       XCODE_SCHEME: "Cider Remote"
       ARCHIVE_PATH: "CiderRemote.xcarchive"
-      IPA_OUTPUT: "CiderRemote-unsigned.ipa"
+      IPA_NAME: "CiderRemote-unsigned.ipa"
 
     steps:
-      - name: Checkout Repository
+      - name: Checkout
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
-      - name: Set up Xcode
+      - name: Select newest Xcode 26
         run: |
-          sudo xcode-select -s /Applications/Xcode.app
+          XCODE=$(ls -d /Applications/Xcode_26*.app 2>/dev/null | sort -V | tail -1)
+          if [ -n "$XCODE" ]; then sudo xcode-select -s "$XCODE"; fi
           xcodebuild -version
 
-      - name: Exclude duplicate legacy Queue source
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-
-          project = Path("Cider Remote.xcodeproj/project.pbxproj")
-          contents = project.read_text()
-          exception_id = "C0FFEE000000000000000001"
-          marker = "/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */"
-          root_group = '''\t\tB998C12B2EA2B54500FF1517 /* Cider Remote */ = {
-          \t\t\tisa = PBXFileSystemSynchronizedRootGroup;
-          \t\t\tpath = "Cider Remote";
-          \t\t\tsourceTree = "<group>";
-          \t\t};'''
-          root_group_with_exception = f'''\t\tB998C12B2EA2B54500FF1517 /* Cider Remote */ = {{
-          \t\t\tisa = PBXFileSystemSynchronizedRootGroup;
-          \t\t\texceptions = (
-          \t\t\t\t{exception_id} /* Exclude legacy Queue.swift from app target */,
-          \t\t\t);
-          \t\t\tpath = "Cider Remote";
-          \t\t\tsourceTree = "<group>";
-          \t\t}};'''
-          exception = f'''\t\t{exception_id} /* Exclude legacy Queue.swift from app target */ = {{
-          \t\t\tisa = PBXFileSystemSynchronizedBuildFileExceptionSet;
-          \t\t\tmembershipExceptions = (
-          \t\t\t\t"Data/Queue.swift",
-          \t\t\t);
-          \t\t\ttarget = FA14E3462C7CA1C200904A49 /* Cider Remote */;
-          \t\t}};
-          '''
-          if exception_id not in contents:
-              if root_group not in contents or marker not in contents:
-                  raise SystemExit("Could not find expected Xcode project sections; refusing to alter the project")
-              contents = contents.replace(root_group, root_group_with_exception, 1)
-              contents = contents.replace(marker, exception + marker, 1)
-              project.write_text(contents)
-          PY
+      - name: Resolve Swift packages
+        run: xcodebuild -project "$XCODE_PROJECT" -scheme "$XCODE_SCHEME" -resolvePackageDependencies
 
       - name: Build unsigned archive
         run: |
+          set -o pipefail
           xcodebuild \
             -project "$XCODE_PROJECT" \
             -scheme "$XCODE_SCHEME" \
-            -sdk iphoneos \
             -configuration Release \
+            -destination 'generic/platform=iOS' \
             -archivePath "$ARCHIVE_PATH" \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
-            archive
+            CODE_SIGN_IDENTITY="" \
+            archive | tee build.log | grep -E "error:|warning: .*deprecated|\*\* ARCHIVE" || true
+          test -d "$ARCHIVE_PATH/Products/Applications/Cider Remote.app"
 
-      - name: Package unsigned IPA
-        shell: bash
+      - name: Package IPA
         run: |
-          set -euo pipefail
-          APP_PATH="$ARCHIVE_PATH/Products/Applications/Cider Remote.app"
-          if [ ! -d "$APP_PATH" ]; then
-            echo "App not found at $APP_PATH"
-            exit 1
-          fi
+          mkdir -p Payload
+          cp -R "$ARCHIVE_PATH/Products/Applications/Cider Remote.app" Payload/
+          zip -qr "$IPA_NAME" Payload
 
-          mkdir -p "$RUNNER_TEMP/Payload"
-          cp -R "$APP_PATH" "$RUNNER_TEMP/Payload/"
-
-          cd "$RUNNER_TEMP"
-          zip -qr "$IPA_OUTPUT" Payload
-
-      - name: Upload unsigned IPA artifact
+      - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Cider-Remote-unsigned-IPA
-          path: "${{ runner.temp }}/CiderRemote-unsigned.ipa"
+          name: CiderRemote-unsigned-IPA
+          path: ${{ env.IPA_NAME }}
           if-no-files-found: error
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: build.log
+          if-no-files-found: ignore
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ env.IPA_NAME }}
+          generate_release_notes: true
+          body: |
+            > [!WARNING]
+            > **Vibe-coded, unofficial build.** This fork was written by AI (Claude), directed by saantiqz. No professional developer reviewed it. Read the code and use at your own risk.
+            > It is **not** made or supported by Cider Collective — please don't report its bugs to them.
+
+            **Install:** download `CiderRemote-unsigned.ipa` below and sideload it with Sideloadly or AltStore (a free Apple ID works). Requires iOS 26+ and Cider running on your PC.

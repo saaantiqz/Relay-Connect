@@ -8,82 +8,61 @@
 import SwiftUI
 
 struct ContentView: View {
-    @State private var showingSettings = false
-    @StateObject private var prompt: AppPrompt = .shared
+    var body: some View {
+        RootView()
+            .appPromptSheet(isHost: false)
+    }
+}
 
-    @State private var updatePopup: Bool = false
+// MARK: - Pairing / permission prompts
 
-    private var isGlass: Bool {
-        if #available(iOS 26.0, *) {
-            return true
-        } else {
-            return false
-        }
+/// Shows `AppPrompt` sheets (new device, camera, old device…).
+/// The root hosts them normally; the device list hosts them while it's open,
+/// because a sheet can't be presented from under another sheet.
+private struct AppPromptSheetModifier: ViewModifier {
+    let isHost: Bool
+
+    @ObservedObject private var prompt: AppPrompt = .shared
+    @ObservedObject private var router: AppRouter = .shared
+
+    private var binding: Binding<Prompts?> {
+        Binding(
+            get: {
+                let pickerOpen = router.devicePickerVisible
+                return (isHost == pickerOpen) ? prompt.showingPrompt : nil
+            },
+            set: { newValue in
+                if newValue == nil, (isHost == router.devicePickerVisible) {
+                    prompt.showingPrompt = nil
+                }
+            }
+        )
     }
 
-    var body: some View {
-        ZStack {
-            NavigationStack {
-                DevicesView()
-                    .toolbar {
-                        ToolbarItem(placement: .navigationBarLeading) {
-                            Button {
-                                self.showingSettings.toggle()
-                            } label: {
-                                Image(systemName: "gear")
-                            }
-                        }
+    func body(content: Content) -> some View {
+        content
+            .sheet(item: binding) { item in
+                ZStack {
+                    switch item {
+                        case .accesCamera:
+                            CameraPromptView()
+                        case .newDevice:
+                            FriendlyNamePromptView()
+                        case .oldDevice:
+                            OldDeviceAlertView()
+                        case .update:
+                            UpdatePromptView()
                     }
+                }
+                .presentationDetents([.medium])
             }
+    }
+}
 
-            if !isGlass {
-                if AppPrompt.shared.showingPrompt == .newDevice {
-                    FriendlyNamePromptView()
-                }
-
-                if AppPrompt.shared.showingPrompt == .oldDevice {
-                    OldDeviceAlertView()
-                }
-
-                if AppPrompt.shared.showingPrompt == .accesCamera {
-                    CameraPromptView()
-                }
-
-                if AppPrompt.shared.showingPrompt == .update {
-                    UpdatePromptView()
-                }
-            }
-        }
-        .sheet(isPresented: $showingSettings) {
-            SettingsView()
-        }
-        .conditionalSheet(item: $prompt.showingPrompt, condition: isGlass) { prompt in
-            ZStack {
-                switch prompt {
-                    case .accesCamera:
-                        CameraPromptView()
-                            .presentationDetents([.medium])
-                    case .newDevice:
-                        FriendlyNamePromptView()
-                            .presentationDetents([.medium])
-                    case .oldDevice:
-                        OldDeviceAlertView()
-                            .presentationDetents([.medium])
-                    case .update:
-                        UpdatePromptView()
-                            .presentationDetents([.medium])
-                }
-            }
-        }
-        .onAppear {
-			#if DEBUG
-            UserDefaults.standard.removeObject(forKey: "updatePopup_v4")
-			#endif
-
-            if !UserDefaults.standard.bool(forKey: "updatePopup_v4") {
-                AppPrompt.shared.showingPrompt = .update
-            }
-        }
+extension View {
+    /// - Parameter isHost: `true` for the device list, `false` for the app root.
+    func appPromptSheet(isHost: Bool) -> some View {
+        modifier(AppPromptSheetModifier(isHost: isHost))
     }
 }
 
@@ -201,6 +180,9 @@ struct FriendlyNamePromptView: View {
         }
 
         Task { await DeviceManager.shared.checkDeviceActivity(newDevice) }
+
+        // Start controlling the newly paired PC straight away.
+        PlaybackController.shared.connect(to: newDevice)
 
         // Reset the new device info and close the prompt
         DeviceManager.shared.connectionInfo = nil

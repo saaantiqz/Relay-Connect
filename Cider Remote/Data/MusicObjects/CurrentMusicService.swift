@@ -310,7 +310,8 @@ class CurrentMusicService: ObservableObject {
     private func playTrack(songId: String, track: CurrentTrack, device: Device) async -> Bool {
         do {
             // First get the song's href URL which is needed for play-item-href
-            let songHref = "/v1/catalog/in/songs/\(songId)"
+            let storefront = await getStorefront(device: device) ?? "us"
+            let songHref = "/v1/catalog/\(storefront)/songs/\(songId)"
             
             // Clear the current queue to ensure our song plays
 			let apath: String = device.useV2 ? "queue" : "playback/queue/clear-queue"

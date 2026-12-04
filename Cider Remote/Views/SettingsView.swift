@@ -9,6 +9,7 @@ struct SettingsView: View {
     // advanced
     @AppStorage("alwaysOn") private var alwaysOn: Bool = false
     @AppStorage("alertLiveActivity") private var alertLiveActivity: Bool = false
+    @AppStorage(PhoneVolume.settingKey) private var phoneVolumeControl: Bool = true
 
     // devices
     @AppStorage("deviceDetails") private var deviceDetails: Bool = false
@@ -40,6 +41,18 @@ struct SettingsView: View {
 
                 Section(header: Text("Advanced")) {
                     Toggle("Always-on Immersive", isOn: $alwaysOn)
+
+                    Toggle(isOn: $phoneVolumeControl) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Volume Buttons Control PC")
+                            Text("Your iPhone's volume buttons change Cider's volume while the app is open.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .onChange(of: phoneVolumeControl) { _, enabled in
+                        if enabled { PhoneVolume.shared.start() } else { PhoneVolume.shared.stop() }
+                    }
 
                     Toggle(isOn: $alertLiveActivity) {
                         HStack(spacing: 8.0) {
@@ -93,6 +106,21 @@ struct SettingsView: View {
                         ChangelogsView()
                     } label: {
                         Text("Changelogs")
+                    }
+                }
+
+                Section {
+                    Label {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Unofficial, vibe-coded fork")
+                                .font(.subheadline.weight(.semibold))
+                            Text("This version was written by AI (Claude), directed by saantiqz. It isn't made or supported by Cider Collective. Expect bugs.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    } icon: {
+                        Image(systemName: "sparkles")
+                            .foregroundStyle(Color.cider)
                     }
                 }
 

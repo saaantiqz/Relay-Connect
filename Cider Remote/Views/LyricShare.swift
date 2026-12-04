@@ -140,7 +140,7 @@ struct LyricShare: View {
     }
 
     func loadArtwork() async -> UIImage? {
-        let url: URL = URL(string: self.track.artwork)!
+        guard let url = URL(string: self.track.artwork) else { return nil }
 
         do {
             let (data, _) = try await URLSession.shared.data(from: url)

@@ -21,9 +21,9 @@ struct AddDeviceView: View {
 				do {
 					self.authenticating = true
 					let authRes: Any = try await self.sendAuth()
-					if authRes is AuthRequest.Error {
+					if let authError = authRes as? AuthRequest.Error {
 						self.authenticating = false
-						self.errorItem = (authRes as! AuthRequest.Error)
+						self.errorItem = authError
 						self.hasError = true
 					} else if let res = authRes as? [String: Any] {
 						guard let data: Data = try? JSONSerialization.data(withJSONObject: res), let authAllow: AuthRequest.Result = try? JSONDecoder().decode(AuthRequest.Result.self, from: data) else { throw NetworkError.decodingError }
@@ -164,9 +164,8 @@ struct AddDeviceView: View {
 		}
 
 		let json = try JSONSerialization.jsonObject(with: data, options: [])
-		let jsonData = (json as! [String: Any])["data"]!
-		print(jsonData)
-		return jsonData
+		guard let dict = json as? [String: Any] else { return json }
+		return dict["data"] ?? dict
 	}
 
 	func fetchDevices(from jsonString: String) -> ConnectionInfo? {

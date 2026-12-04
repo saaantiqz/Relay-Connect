@@ -5,6 +5,8 @@ import SwiftUI
 struct DeviceRowView: View {
     @ObservedObject var device: Device
     var hasCurrentMusic: Bool = false
+    /// The PC the remote is currently controlling.
+    var isCurrent: Bool = false
 
     @AppStorage("deviceDetails") private var deviceDetails: Bool = false
 
@@ -46,6 +48,12 @@ struct DeviceRowView: View {
                     .foregroundStyle(.secondary)
                     .font(.caption)
                     .padding(.trailing, 8)
+            }
+
+            if isCurrent {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.title3)
+                    .foregroundStyle(Color.cider)
             }
 
             StatusIndicator(status: self.status)

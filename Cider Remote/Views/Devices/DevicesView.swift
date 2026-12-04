@@ -8,13 +8,17 @@ struct DevicesView: View {
     @AppStorage("refreshInterval") private var refreshInterval: Double = 10.0
 
     @State private var isRefreshing: Bool = false
-    @State private var viewingDevice: Device? = nil
 
     @State private var scannedCode: String?
     @State private var isShowingScanner = false
     @State private var isShowingGuide = false
 
     @State private var activityCheckTimer: Timer? = nil
+    @State private var showingSettings: Bool = false
+
+    @ObservedObject private var deviceManager: DeviceManager = .shared
+    /// Only the selected device id is needed here, so we don't observe the whole controller.
+    @State private var selectedDeviceID: UUID? = PlaybackController.shared.device?.id
     
     // Send to Cider functionality
     @StateObject private var currentMusicService = CurrentMusicService.shared
@@ -24,7 +28,7 @@ struct DevicesView: View {
     @State private var sendResultAlert: SendResultAlert? = nil
 
     private var devices: [Device] {
-        DeviceManager.shared.devices
+        deviceManager.devices
     }
 
     var body: some View {
@@ -32,14 +36,19 @@ struct DevicesView: View {
             if devices.count > 0 {
                 ForEach(devices) { device in
                     Button {
-                        self.viewingDevice = device
+                        Haptics.selection()
+                        PlaybackController.shared.connect(to: device)
+                        selectedDeviceID = device.id
+                        dismiss()
                     } label: {
-                        DeviceRowView(device: device, hasCurrentMusic: currentMusicService.currentTrack?.hasValidData == true)
+                        DeviceRowView(device: device, hasCurrentMusic: currentMusicService.currentTrack?.hasValidData == true, isCurrent: device.id == selectedDeviceID)
                     }
                     .tint(Color.primary)
                     .swipeActions(edge: .trailing, allowsFullSwipe: true) {
                         Button(role: .destructive) {
                             DeviceManager.shared.remove(device)
+                            PlaybackController.shared.deviceRemoved(device)
+                            selectedDeviceID = PlaybackController.shared.device?.id
                         } label: {
                             Label("Delete", systemImage: "trash")
                         }
@@ -84,6 +93,24 @@ struct DevicesView: View {
                 header
             }
 
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    dismiss()
+                } label: {
+                    Image(systemName: "xmark")
+                }
+                .accessibilityLabel("Close")
+            }
+
+            ToolbarItem(placement: .topBarLeading) {
+                Button {
+                    showingSettings = true
+                } label: {
+                    Image(systemName: "gear")
+                }
+                .accessibilityLabel("Settings")
+            }
+
             ToolbarItem(placement: .topBarTrailing) {
                 Button {
                     isShowingGuide = true
@@ -105,9 +132,8 @@ struct DevicesView: View {
             }
         }
         .navigationBarTitleDisplayMode(.inline)
-        .navigationDestination(item: $viewingDevice) { device in
-            MusicPlayerView(device: device)
-                .tint(Color.cider)
+        .sheet(isPresented: $showingSettings) {
+            SettingsView()
         }
         .sheet(isPresented: $isShowingGuide) {
             ConnectionGuideView()
@@ -155,11 +181,14 @@ struct DevicesView: View {
                 dismissButton: .default(Text("OK"))
             )
         }
+        .appPromptSheet(isHost: true)
         .onAppear {
+            AppRouter.shared.devicePickerVisible = true
             self.startActivityChecking()
             currentMusicService.updateCurrentTrack()
         }
         .onDisappear {
+            AppRouter.shared.devicePickerVisible = false
             self.stopActivityChecking()
         }
     }
@@ -171,7 +200,7 @@ struct DevicesView: View {
                 .scaledToFit()
                 .frame(height: 40)
 
-            Text("Remote")
+            Text("Devices")
                 .font(.title2)
                 .fontWeight(.bold)
         }
