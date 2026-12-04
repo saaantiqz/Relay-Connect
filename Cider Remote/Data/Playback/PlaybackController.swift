@@ -138,6 +138,7 @@ final class PlaybackController: ObservableObject {
         guard !clock.isScrubbing else { return }
         if !isPlaying || abs(clock.currentTime - time) > 0.75 {
             clock.currentTime = time
+            SystemNowPlaying.shared.refreshPosition()
         }
         lastTick = Date()
     }
@@ -441,12 +442,8 @@ final class PlaybackController: ObservableObject {
             }
         }
 
-        if let result = try? await device.sendRequest(endpoint: device.useV2 ? "playback/shuffle" : "playback/shuffle-mode", method: "GET") as? [String: Any] {
-            if device.useV2 {
-                shuffleMode = (JSON.bool(result["enabled"]) ?? false) ? .shuffling : .none
-            } else {
-                shuffleMode = JSON.int(result["value"]) == 1 ? .shuffling : .none
-            }
+        if let state = await readShuffleState(device) {
+            shuffleMode = state ? .shuffling : .none
         }
 
         if let result = try? await device.sendRequest(endpoint: "playback/autoplay", method: "GET") as? [String: Any] {
@@ -681,6 +678,7 @@ final class PlaybackController: ObservableObject {
     func seek(to time: Double) async {
         guard let device else { return }
         clock.currentTime = time
+        SystemNowPlaying.shared.refreshPosition()
         do {
             _ = try await device.sendRequest(endpoint: "playback/seek", method: "POST", body: ["position": time])
         } catch {
@@ -714,6 +712,44 @@ final class PlaybackController: ObservableObject {
             repeatMode = last
             handleError(error)
         }
+    }
+
+    /// Reads shuffle on/off, trying the v2 endpoint then the older v1 one.
+    private func readShuffleState(_ device: Device) async -> Bool? {
+        if device.useV2, let result = try? await device.sendRequest(endpoint: "playback/shuffle", method: "GET") as? [String: Any],
+           let enabled = JSON.bool(result["enabled"]) ?? JSON.bool(result["value"]) {
+            return enabled
+        }
+        if let result = try? await device.sendRequest(endpoint: "playback/shuffle-mode", method: "GET", version: device.useV2 ? "v1" : nil) as? [String: Any],
+           let value = JSON.int(result["value"]) {
+            return value == 1
+        }
+        return nil
+    }
+
+    /// Turn shuffle on or off (no-op if it's already in that state).
+    @discardableResult
+    func setShuffle(_ on: Bool) async -> Bool {
+        guard let device else { return false }
+        if let current = await readShuffleState(device) {
+            shuffleMode = current ? .shuffling : .none
+            if current == on { return true }
+        } else if (shuffleMode == .shuffling) == on {
+            return true
+        }
+
+        let attempts: [(endpoint: String, version: String?)] = device.useV2
+            ? [("playback/shuffle/toggle", nil), ("playback/toggle-shuffle", "v1")]
+            : [("playback/toggle-shuffle", nil)]
+
+        for attempt in attempts {
+            // Only fall through to the next endpoint if this one was rejected,
+            // otherwise we could toggle twice and end up where we started.
+            guard (try? await device.sendRequest(endpoint: attempt.endpoint, method: "POST", version: attempt.version)) != nil else { continue }
+            withAnimation { shuffleMode = on ? .shuffling : .none }
+            return true
+        }
+        return false
     }
 
     func cycleShuffle() async {

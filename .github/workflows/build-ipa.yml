@@ -1,12 +1,12 @@
 name: Build IPA
 
-# Builds an unsigned IPA on every push / pull request so anyone can check the code compiles.
-# Pushing a tag like v4.1.0 also publishes a GitHub Release with the IPA attached.
+# Builds an unsigned IPA on every push / pull request so anyone can check the code compiles
+# (download it from the run's "Artifacts"). Releases are published by hand.
+# To let GitHub publish a release instead: Actions → Build IPA → Run workflow → pick a v* tag.
 
 on:
   push:
     branches: [main, v4]
-    tags: ["v*"]
   pull_request:
   workflow_dispatch:
 

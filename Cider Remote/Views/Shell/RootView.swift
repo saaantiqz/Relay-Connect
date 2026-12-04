@@ -56,6 +56,7 @@ struct RootView: View {
         }
         .task {
             PlaybackController.shared.restoreLastDevice()
+            SystemNowPlaying.shared.start()
             PhoneVolume.shared.start()
         }
         .task(id: playback.device?.id) {
@@ -64,8 +65,11 @@ struct RootView: View {
         .onChange(of: scenePhase) { _, phase in
             if phase == .active {
                 PlaybackController.shared.appBecameActive()
+                SystemNowPlaying.shared.start()
                 PhoneVolume.shared.start()
-            } else if phase == .background {
+            } else if phase == .background, !SystemNowPlaying.isEnabled {
+                // With Control Center integration on, the app keeps running in the
+                // background, so the volume buttons keep controlling the PC.
                 PhoneVolume.shared.stop()
             }
         }

@@ -10,6 +10,7 @@ struct SettingsView: View {
     @AppStorage("alwaysOn") private var alwaysOn: Bool = false
     @AppStorage("alertLiveActivity") private var alertLiveActivity: Bool = false
     @AppStorage(PhoneVolume.settingKey) private var phoneVolumeControl: Bool = true
+    @AppStorage(SystemNowPlaying.settingKey) private var systemNowPlaying: Bool = true
 
     // devices
     @AppStorage("deviceDetails") private var deviceDetails: Bool = false
@@ -54,6 +55,19 @@ struct SettingsView: View {
                         if enabled { PhoneVolume.shared.start() } else { PhoneVolume.shared.stop() }
                     }
 
+                    Toggle(isOn: $systemNowPlaying) {
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Show in Control Center & Lock Screen")
+                            Text("Shows the PC's song in iOS's Now Playing controls. Plays silent audio on the phone, so other audio apps on the phone will pause.")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    .onChange(of: systemNowPlaying) { _, enabled in
+                        if enabled { SystemNowPlaying.shared.start() } else { SystemNowPlaying.shared.stop() }
+                        if PhoneVolume.shared.isEnabled { PhoneVolume.shared.start() }
+                    }
+
                     Toggle(isOn: $alertLiveActivity) {
                         HStack(spacing: 8.0) {
                             unstablePill
@@ -95,12 +109,28 @@ struct SettingsView: View {
 					}
 				}
 
-                Section(header: Text("About")) {
-					LabeledContent {
-						Text(Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "Unknown")
-					} label: {
-						Text("Version")
-					}
+                // App name + version
+                Section {
+                    HStack(spacing: 14) {
+                        Image("Logo")
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 52, height: 52)
+                            .padding(6)
+                            .glassEffect(.regular, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text(AppInfo.name)
+                                .font(.headline)
+                            Text("Version \(AppInfo.version) (\(AppInfo.build))")
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            Text("Unofficial · Vibe coded")
+                                .font(.caption.weight(.semibold))
+                                .foregroundStyle(Color.cider)
+                        }
+                    }
+                    .padding(.vertical, 4)
 
                     NavigationLink {
                         ChangelogsView()
@@ -119,23 +149,58 @@ struct SettingsView: View {
                                 .foregroundStyle(.secondary)
                         }
                     } icon: {
-                        Image(systemName: "sparkles")
-                            .foregroundStyle(Color.cider)
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundStyle(.orange)
                     }
                 }
 
+                // Credits: this fork, the fork it's based on, and the original app
                 Section {
+                    ForEach(AppInfo.projects) { project in
+                        Link(destination: project.url) {
+                            HStack(alignment: .top, spacing: 12) {
+                                Image(systemName: project.symbol)
+                                    .font(.title3)
+                                    .foregroundStyle(Color.cider)
+                                    .frame(width: 28)
+
+                                VStack(alignment: .leading, spacing: 3) {
+                                    Text(project.role)
+                                        .font(.caption.weight(.semibold))
+                                        .foregroundStyle(.secondary)
+                                        .textCase(.uppercase)
+                                    Text(project.title)
+                                        .font(.subheadline.weight(.semibold))
+                                        .foregroundStyle(.primary)
+                                    Text(project.detail)
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                        .multilineTextAlignment(.leading)
+                                }
+
+                                Spacer(minLength: 4)
+
+                                Image(systemName: "arrow.up.right")
+                                    .font(.caption.bold())
+                                    .foregroundStyle(.tertiary)
+                            }
+                            .padding(.vertical, 4)
+                        }
+                    }
+
                     NavigationLink {
                         ContributorsView()
                     } label: {
-                        Text("© Cider Collective 2024-2026")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                        Text("Cider Collective contributors")
                     }
+                } header: {
+                    Text("Credits")
+                } footer: {
+                    Text("© Cider Collective 2024-2026. Licensed under CC BY-NC-SA 4.0. Cider and Apple Music are trademarks of their respective owners.")
+                }
 
-                    if let url = URL(string: "https://apple.co/4k6ISFv") {
-                        ShareLink("Share Cider Remote", item: url)
-                    }
+                Section {
+                    ShareLink("Share \(AppInfo.name)", item: AppInfo.thisRepo)
                 }
             }
             .navigationTitle(Text("Settings"))

@@ -42,7 +42,7 @@ Browse your Apple Music library and search the catalog on your iPhone or iPad, t
 
 ## Build it yourself
 
-**On GitHub (no Mac needed):** every push runs the [Build IPA](../../actions/workflows/build-ipa.yml) workflow on a macOS runner. Open the latest run and download the `CiderRemote-unsigned-IPA` artifact. Pushing a tag like `v4.1.0` publishes a release automatically.
+**On GitHub (no Mac needed):** every push runs the [Build IPA](../../actions/workflows/build-ipa.yml) workflow on a macOS runner. Open the latest run and download the `CiderRemote-unsigned-IPA` artifact. Releases are uploaded by hand; you can also run the workflow from a `v*` tag to have GitHub publish one.
 
 **On a Mac with Xcode 26+:**
 

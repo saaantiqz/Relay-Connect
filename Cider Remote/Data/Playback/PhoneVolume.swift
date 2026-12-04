@@ -39,9 +39,7 @@ final class PhoneVolume: ObservableObject {
     func start() {
         guard isEnabled, observation == nil else { return }
         let session = AVAudioSession.sharedInstance()
-        // Ambient + mix: we never interrupt other audio, we just need an active session.
-        try? session.setCategory(.ambient, options: [.mixWithOthers])
-        try? session.setActive(true)
+        AudioSessionSetup.apply()
 
         observation = session.observe(\.outputVolume, options: [.new]) { [weak self] _, change in
             guard let value = change.newValue else { return }
@@ -56,7 +54,10 @@ final class PhoneVolume: ObservableObject {
     func stop() {
         observation?.invalidate()
         observation = nil
-        try? AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
+        // Keep the session if it's also showing the PC in Control Center / lock screen.
+        if !SystemNowPlaying.isEnabled {
+            try? AVAudioSession.sharedInstance().setActive(false, options: [.notifyOthersOnDeactivation])
+        }
     }
 
     /// Move the phone's level to the PC's current volume (no command is sent back).

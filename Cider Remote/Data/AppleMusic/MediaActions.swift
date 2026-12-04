@@ -26,20 +26,35 @@ enum MediaActions {
         }
     }
 
+    /// Start an album / playlist in shuffle mode on a random song.
+    /// Cider resets the order when a new list starts, so shuffle is switched on
+    /// *after* the list has loaded, then we skip off track 1.
     static func shuffle(_ item: MediaItem) {
         Task {
-            if playback.shuffleMode == .none {
-                await playback.cycleShuffle()
-            }
             guard let href = await resolveHref(for: item) else {
                 toast.error("Can't play this item")
                 return
             }
-            if await playback.play(href: href) {
-                toast.show("Shuffling \(item.title)", symbol: "shuffle")
-            } else {
+            guard await playback.play(href: href) else {
                 toast.error("Couldn't reach your PC")
+                return
             }
+            toast.show("Shuffling \(item.title)", symbol: "shuffle")
+
+            // Wait for the PC to start the list.
+            let before = playback.currentTrack?.title
+            for _ in 0..<12 where playback.currentTrack?.title == before {
+                try? await Task.sleep(for: .milliseconds(250))
+            }
+            try? await Task.sleep(for: .milliseconds(400))
+
+            guard await playback.setShuffle(true) else {
+                toast.error("Couldn't turn on shuffle")
+                return
+            }
+            try? await Task.sleep(for: .milliseconds(500))
+            await playback.next()
+            await playback.fetchQueueItems()
         }
     }
 
