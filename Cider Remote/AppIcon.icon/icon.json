@@ -1,93 +1,71 @@
 {
-  "fill-specializations" : [
+  "fill-specializations": [
     {
-      "value" : {
-        "linear-gradient" : [
-          "display-p3:0.89412,0.22353,0.31373,1.00000",
-          "srgb:0.49412,0.03922,0.29020,1.00000"
+      "value": {
+        "linear-gradient": [
+          "srgb:0.64314,0.50196,1.00000,1.00000",
+          "srgb:0.38431,0.21176,0.92549,1.00000"
         ]
       }
     },
     {
-      "appearance" : "dark",
-      "value" : "system-dark"
+      "appearance": "dark",
+      "value": "system-dark"
     }
   ],
-  "groups" : [
+  "groups": [
     {
-      "blend-mode" : "normal",
-      "layers" : [
+      "blend-mode": "normal",
+      "layers": [
         {
-          "fill-specializations" : [
+          "fill-specializations": [
             {
-              "value" : {
-                "linear-gradient" : [
-                  "srgb:0.76977,0.07158,0.28602,1.00000",
-                  "srgb:0.66483,0.03170,0.25963,1.00000"
-                ]
+              "value": {
+                "solid": "gray:1.00000,1.00000"
               }
             },
             {
-              "appearance" : "dark",
-              "value" : {
-                "solid" : "srgb:0.00000,0.00000,0.00000,1.00000"
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.54510,0.36078,0.96471,1.00000"
               }
             }
           ],
-          "glass" : true,
-          "image-name" : "play-cider.svg",
-          "name" : "play-cider"
-        }
-      ],
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.5
-      },
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.5
-      }
-    },
-    {
-      "layers" : [
+          "glass": true,
+          "image-name": "relay-arc.svg",
+          "name": "relay-arc"
+        },
         {
-          "fill-specializations" : [
+          "fill-specializations": [
             {
-              "value" : {
-                "solid" : "gray:1.00000,1.00000"
+              "value": {
+                "solid": "gray:1.00000,1.00000"
               }
             },
             {
-              "appearance" : "dark",
-              "value" : {
-                "solid" : "gray:1.00000,1.00000"
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.54510,0.36078,0.96471,1.00000"
               }
             }
           ],
-          "hidden" : false,
-          "image-name" : "cider-circles.svg",
-          "name" : "cider-circles",
-          "position" : {
-            "scale" : 1.04,
-            "translation-in-points" : [
-              0,
-              0
-            ]
-          }
+          "glass": true,
+          "image-name": "relay-play.svg",
+          "name": "relay-play"
         }
       ],
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.5
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
       },
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.5
+      "translucency": {
+        "enabled": true,
+        "value": 0.4
       }
     }
   ],
-  "supported-platforms" : {
-    "squares" : [
+  "supported-platforms": {
+    "squares": [
       "iOS"
     ]
   }
