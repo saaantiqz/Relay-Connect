@@ -138,9 +138,9 @@ struct OnboardingView: View {
 		var appFeature: AppFeature {
 			switch self {
 				case .liveActivity:
-					return .init("Live Activity", description: "The lock screen has it all, song info, background updates, play/pause...", systemImage: "clock.badge")
+					return .init("Now Playing everywhere", description: "Your PC's song in Control Center, on the lock screen and in the Dynamic Island, with play/pause, skip and seeking", systemImage: "play.circle")
 				case .libraryBrowser:
-					return .init("Library Browser", description: "Browse your Apple Music library, play songs, count down future albums", systemImage: "book")
+					return .init("Your whole library", description: "Browse and search Apple Music and your library, and play anything on your PC", systemImage: "music.note.house")
 				case .horizontalLayout:
 					return .init("Horizontal Layout", description: "Landscape or portrait, Remote will always have the perfect layout", systemImage: "iphone.landscape")
 				case .lyrics:

@@ -56,6 +56,7 @@ struct RootView: View {
         }
         .task {
             PlaybackController.shared.restoreLastDevice()
+            SystemNowPlaying.endOldLiveActivities()
             SystemNowPlaying.shared.start()
             PhoneVolume.shared.start()
         }

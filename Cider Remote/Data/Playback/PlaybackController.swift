@@ -102,7 +102,6 @@ final class PlaybackController: ObservableObject {
     private var storefrontCache: [UUID: String] = [:]
     private var lastReportedTime: Double = 0
     private let imageCache = NSCache<NSString, UIImage>()
-    private let liveActivity = LiveActivityManager.shared
 
     private static let lastDeviceKey = "lastActiveDeviceID"
 
@@ -168,7 +167,6 @@ final class PlaybackController: ObservableObject {
 
         device = newDevice
         workingSkip = [:]
-        liveActivity.device = newDevice
         UserDefaults.standard.set(newDevice.id.uuidString, forKey: Self.lastDeviceKey)
         connection = .connecting
 
@@ -269,9 +267,7 @@ final class PlaybackController: ObservableObject {
                 self.connection = .connected
                 self.lastError = nil
                 await self.getCurrentTrack()
-                if let track = self.currentTrack {
-                    self.liveActivity.startActivity(using: track)
-                }
+                SystemNowPlaying.shared.start()
                 ControlCenter.shared.reloadControls(ofKind: "sh.cider.CiderRemote.PlayPauseControl")
             }
         }
@@ -387,16 +383,50 @@ final class PlaybackController: ObservableObject {
     }
 
     /// Asks the PC directly whether it's playing (keeps play/pause icons honest).
-    func fetchIsPlaying() async {
-        guard let device else { return }
-        guard let data = try? await device.sendRequest(endpoint: "playback/is-playing", method: "GET") else { return }
-        if let dict = data as? [String: Any] {
-            if let value = JSON.bool(dict["is_playing"]) ?? JSON.bool(dict["isPlaying"]) ?? JSON.bool(dict["playing"]) {
-                setPlaying(value)
+    /// Returns the PC's real state, or nil if this Cider version can't say.
+    @discardableResult
+    func fetchIsPlaying() async -> Bool? {
+        guard let device else { return nil }
+        let attempts: [String?] = device.useV2 ? [nil, "v1"] : [nil]
+        for version in attempts {
+            guard let data = try? await device.sendRequest(endpoint: "playback/is-playing", method: "GET", version: version) else { continue }
+            var value: Bool? = nil
+            if let dict = data as? [String: Any] {
+                value = JSON.bool(dict["is_playing"]) ?? JSON.bool(dict["isPlaying"]) ?? JSON.bool(dict["playing"])
+            } else {
+                value = JSON.bool(data)
             }
-        } else if let value = JSON.bool(data) {
-            setPlaying(value)
+            if let value {
+                setPlaying(value)
+                return value
+            }
         }
+        return nil
+    }
+
+    /// Explicit play / pause for Control Center, the lock screen and headphones.
+    /// Those buttons can arrive after the app was asleep, when our state may be
+    /// stale, so ask the PC first and use real play / pause commands.
+    func requestPlayback(_ shouldPlay: Bool) async {
+        guard let device else { return }
+        if socket?.status != .connected { appBecameActive() }
+
+        let actual = await fetchIsPlaying()
+        if actual == shouldPlay { return }
+
+        let word = shouldPlay ? "play" : "pause"
+        let attempts: [String?] = device.useV2 ? [nil, "v1"] : [nil]
+        for version in attempts {
+            if (try? await device.sendRequest(endpoint: "playback/\(word)", method: "POST", version: version)) != nil {
+                withAnimation { setPlaying(shouldPlay) }
+                try? await Task.sleep(for: .milliseconds(700))
+                await fetchIsPlaying()
+                return
+            }
+        }
+
+        // No explicit endpoint on this Cider: fall back to toggling.
+        await togglePlayPause()
     }
 
     func getCurrentVolume() async {
@@ -486,7 +516,6 @@ final class PlaybackController: ObservableObject {
                 if currentTrack?.id == newTrack.id && currentTrack?.title == newTrack.title {
                     currentTrack = withArt
                 }
-                liveActivity.startActivity(using: withArt)
                 ControlCenter.shared.reloadControls(ofKind: "sh.cider.CiderRemote.PlayPauseControl")
 
                 await fetchIsPlaying()

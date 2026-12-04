@@ -1,4 +1,6 @@
 // Made by Lumaa
+// Cider Remote Connect: the Live Activity was removed; the app uses iOS's own
+// Now Playing (Control Center, lock screen, Dynamic Island) instead.
 
 import WidgetKit
 import SwiftUI
@@ -6,25 +8,8 @@ import SwiftUI
 @main
 struct NowPlayingBundle: WidgetBundle {
     var body: some Widget {
-        if #available(iOSApplicationExtension 18.0, *) {
-            return Bundle18
-        } else {
-            return BundleOld
-        }
+        // Control Center controls
+        PlayPauseControl()
+        TimeTrackControl()
     }
-}
-
-@available(iOS 18.0, *)
-@WidgetBundleBuilder
-private var Bundle18: some Widget {
-    NowPlayingLiveActivity()
-
-    // control center
-    PlayPauseControl()
-    TimeTrackControl()
-}
-
-@WidgetBundleBuilder
-private var BundleOld: some Widget {
-    NowPlayingLiveActivity()
 }

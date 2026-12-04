@@ -29,7 +29,8 @@ Browse your Apple Music library and search the catalog on your iPhone or iPad, t
 - **iPhone volume buttons control the PC's volume** while the app is open (toggle in Settings)
 - **Multiple PCs**: switch between paired Cider PCs, with auto-reconnect and a clear "Reconnecting to PC…" state
 - **iPad**: Cider-style sidebar with your playlists
-- Live Activity, Control Center controls and Shortcuts from the original app still work
+- **Now Playing in iOS**: the PC's song shows in Control Center, on the lock screen and in the Dynamic Island, with play/pause, skip and seeking (plays silent audio on the phone to do this; can be turned off in Settings). This replaces the original app's Live Activity.
+- Control Center controls and Shortcuts from the original app still work
 
 ## Install
 
@@ -56,7 +57,7 @@ This clones the repo, builds an unsigned archive and writes `CiderRemote-fixed.i
 
 | Folder | What's there |
 | --- | --- |
-| `Data/Playback/` | `PlaybackController`: one shared Socket.IO connection to the active PC, now-playing state, commands, reconnects, Live Activity. `PhoneVolume`: volume-button bridge. |
+| `Data/Playback/` | `PlaybackController`: one shared Socket.IO connection to the active PC, now-playing state, commands, reconnects. `SystemNowPlaying`: Control Center / lock screen / Dynamic Island. `PhoneVolume`: volume-button bridge. |
 | `Data/AppleMusic/` | `MediaItem` (safe model for any Apple Music resource), `AppleMusicAPI` (all requests via Cider's `amapi/run-v3`), `MediaActions` (play / queue / library actions + toasts) |
 | `Views/Shell/` | Tab bar (iPhone), sidebar (iPad), mini player, routing, device picker |
 | `Views/Home`, `Library`, `Search`, `Detail` | The screens |

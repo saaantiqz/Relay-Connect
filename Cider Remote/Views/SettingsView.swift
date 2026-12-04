@@ -68,13 +68,6 @@ struct SettingsView: View {
                         if PhoneVolume.shared.isEnabled { PhoneVolume.shared.start() }
                     }
 
-                    Toggle(isOn: $alertLiveActivity) {
-                        HStack(spacing: 8.0) {
-                            unstablePill
-
-                            Text("Playback Notification")
-                        }
-                    }
                 }
 
                 Section(header: Text("Devices")) {

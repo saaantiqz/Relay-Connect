@@ -6,6 +6,7 @@
 // plays we loop a silent sound on the phone. It's silent, but it does take over
 // the phone's audio (like any music app), which is why it can be turned off in Settings.
 
+import ActivityKit
 import AVFoundation
 import Combine
 import MediaPlayer
@@ -47,6 +48,15 @@ final class SystemNowPlaying {
     private var playback: PlaybackController { .shared }
 
     private init() {}
+
+    /// Older versions showed a Live Activity; close any that are still on screen.
+    static func endOldLiveActivities() {
+        for activity in Activity<NowPlayingLiveActivity.NowPlayingAttributes>.activities {
+            Task {
+                await activity.end(nil, dismissalPolicy: .immediate)
+            }
+        }
+    }
 
     // MARK: - Lifecycle
 
@@ -164,10 +174,10 @@ final class SystemNowPlaying {
         let center = MPRemoteCommandCenter.shared()
 
         add(center.playCommand) { playback in
-            if !playback.isPlaying { await playback.togglePlayPause() }
+            await playback.requestPlayback(true)
         }
         add(center.pauseCommand) { playback in
-            if playback.isPlaying { await playback.togglePlayPause() }
+            await playback.requestPlayback(false)
         }
         add(center.togglePlayPauseCommand) { playback in
             await playback.togglePlayPause()
