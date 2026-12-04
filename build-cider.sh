@@ -98,5 +98,5 @@ printf '\r  Compiling [%-40s] 100%%  done in %ds                    \n' "$(print
 # 5. Package the IPA
 APP="CiderRemote.xcarchive/Products/Applications/Cider Remote.app"
 rm -rf Payload && mkdir Payload && cp -R "$APP" Payload/
-zip -qr "$HOME/Desktop/CiderRemote-fixed.ipa" Payload
-echo; echo "Done: $HOME/Desktop/CiderRemote-fixed.ipa"
+zip -qr "$HOME/Desktop/CiderRemote-unsigned.ipa" Payload
+echo; echo "Done: $HOME/Desktop/CiderRemote-unsigned.ipa"

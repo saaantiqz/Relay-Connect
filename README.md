@@ -36,7 +36,7 @@ Browse your Apple Music library and search the catalog on your iPhone or iPad, t
 
 ## Install
 
-1. Open [**Releases**](../../releases) and download the `.ipa` from the latest release.
+1. Open [**Releases**](../../releases) and download `CiderRemote-unsigned.ipa` from the latest release.
 2. Sideload it with [Sideloadly](https://sideloadly.io/) or [AltStore](https://altstore.io/). A free Apple ID works (the app then needs re-signing every 7 days).
 3. On your PC, make sure Cider is running with remote control enabled in its settings.
 4. Open the app, tap the computer icon, and pair your PC by scanning Cider's QR code.
@@ -55,7 +55,7 @@ Browse your Apple Music library and search the catalog on your iPhone or iPad, t
 bash build-cider.sh
 ```
 
-This clones the repo, builds an unsigned archive and writes `CiderRemote-fixed.ipa` to your Desktop, with a progress bar.
+This clones the repo, builds an unsigned archive and writes `CiderRemote-unsigned.ipa` to your Desktop, with a progress bar.
 
 ## How it's put together
 
